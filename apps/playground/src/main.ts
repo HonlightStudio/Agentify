@@ -23,6 +23,7 @@ import {
   Store,
 } from "lucide";
 import { scenarios } from "./flows";
+import { base, hosted, sitePath, currentPath } from "./paths";
 import "./style.css";
 
 const root = document.querySelector<HTMLElement>("#app")!;
@@ -83,6 +84,7 @@ const defaults = {
   server: false,
 };
 let cfg = read("options", defaults);
+if (hosted) cfg.server = false;
 function options(): Config {
   const { theme, language, highlightColor, mode, server, ...mascot } = cfg;
   return {
@@ -131,7 +133,7 @@ const pages = [
   ["settings", "Settings"],
   ["profile", "User"],
 ];
-const page = () => location.pathname.split("/")[1] || "dashboard";
+const page = () => currentPath().split("/")[1] || "dashboard";
 const route = (key: string) => (key === "dashboard" ? "/" : "/" + key);
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 const select = (
@@ -197,11 +199,11 @@ ${scenarios(fa)
   )
   .join("")}
 <div class="foot">${cfg.server ? "Server mode · /api/agent" : fa ? "راهنمای محلی بدون هوش مصنوعی" : "Local workflows · No AI"}</div></aside>
-<div class="stack">${sales()}<article class="orders"><div class="row"><b>Recent orders</b><a href="/orders">View all ${i("ArrowRight")}</a></div>${orderTable(true)}</article></div></div>`;
+<div class="stack">${sales()}<article class="orders"><div class="row"><b>Recent orders</b><a href="${sitePath("/orders")}">View all ${i("ArrowRight")}</a></div>${orderTable(true)}</article></div></div>`;
 }
 function content() {
   const search = `<div class="tools"><label>Search<input type="search" data-agent="search" placeholder="Search ${page()}"></label>`;
-  switch (location.pathname) {
+  switch (currentPath()) {
     case "/products/new":
       return `<form data-agent="product-form"><label>Product name<input name="name" data-agent="product-name" required maxlength="54" pattern=".*\\S.*"></label><label>Price (USD)<input name="price" type="number" step=".01" min=".01" max="9999999" data-agent="price" required></label>${select("category", "Category", categories)}<button class="primary" data-agent="save-product">Save product</button></form>`;
     case "/products":
@@ -238,10 +240,10 @@ function content() {
 function render(note = "") {
   document.body.classList.toggle("compact", density === "Compact");
   const dashboard = page() === "dashboard";
-  root.innerHTML = `<header><img src="/mark.svg" alt=""><strong>Agentify</strong><span>Playground</span><button id="reset" aria-label="Reset demo">${i("RotateCcw")}<span>Reset demo</span></button><button class="primary" data-agent="customize">${i("SlidersHorizontal")} Customize</button></header>
-<div class="layout"><nav><b>${i("Store")} Forma</b>${pages.map(([key, icon]) => `<a href="${route(key)}" data-agent="${key}" ${key === page() ? 'aria-current="page"' : ""}>${i(icon)}${title(key)}</a>`).join("")}<div class="person"><strong>${escapeText(display[0].toUpperCase())}</strong><div data-agent-ignore>${escapeText(display)}<p>Store admin</p></div></div></nav>
-<main><div class="row"><h1>${location.pathname === "/products/new" ? "New product" : title(page())}</h1>
-${dashboard ? `<button data-agent="invite">${i("UserPlus")} Invite</button>` : location.pathname === "/products" ? `<a class="primary" href="/products/new" data-agent="new-product">${i("Plus")} New product</a>` : ""}</div>
+  root.innerHTML = `<header><img src="${base}mark.svg" alt=""><strong>Agentify</strong><span>Playground</span><button id="reset" aria-label="Reset demo">${i("RotateCcw")}<span>Reset demo</span></button><button class="primary" data-agent="customize">${i("SlidersHorizontal")} Customize</button></header>
+<div class="layout"><nav><b>${i("Store")} Forma</b>${pages.map(([key, icon]) => `<a href="${sitePath(route(key))}" data-agent="${key}" ${key === page() ? 'aria-current="page"' : ""}>${i(icon)}${title(key)}</a>`).join("")}<div class="person"><strong>${escapeText(display[0].toUpperCase())}</strong><div data-agent-ignore>${escapeText(display)}<p>Store admin</p></div></div></nav>
+<main><div class="row"><h1>${currentPath() === "/products/new" ? "New product" : title(page())}</h1>
+${dashboard ? `<button data-agent="invite">${i("UserPlus")} Invite</button>` : currentPath() === "/products" ? `<a class="primary" href="${sitePath("/products/new")}" data-agent="new-product">${i("Plus")} New product</a>` : ""}</div>
 ${note ? '<p role="status">' + note + "</p>" : ""}${content()}</main></div>`;
   icons();
   const portrait = root.querySelector(".portrait");
@@ -275,7 +277,7 @@ root.addEventListener("submit", (e) => {
       category: String(data.get("category")),
     });
     save("catalog", catalog);
-    go("/products", "Product saved.");
+    go(sitePath("/products"), "Product saved.");
   } else if (page() === "profile") {
     save("display", (display = name));
     render("Profile saved.");
@@ -359,7 +361,7 @@ ${select("language", "Language", ["en", "fa"], cfg.language)}
 ${select("mode", "Guide", ["spotlight", "highlight"], cfg.mode)}
 ${color("highlightColor", "Highlight")}
 </div>
-${toggle("server", "Use configured server at /api/agent")}
+${hosted ? "" : toggle("server", "Use configured server at /api/agent")}
 <p>Server mode sends chat and page context to your backend. Use only fictional data.</p>
 <pre></pre><button id="copy">${i("Copy")} Copy installation code</button>`,
   );
@@ -465,7 +467,7 @@ root.addEventListener("click", (e) => {
     assistant.stopFlow();
     for (const key of ["catalog", "density", "display", "options"])
       sessionStorage.removeItem("forma." + key);
-    location.replace("/");
+    location.replace(base);
   }
 });
 render();

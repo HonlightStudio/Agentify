@@ -1,3 +1,4 @@
+import { sitePath } from "./paths";
 import type { Flow } from "@agentify/sdk";
 export const selector = (id: string) => '[data-agent="' + id + '"]';
 export function scenarios(fa: boolean): Flow[] {
@@ -8,7 +9,7 @@ export function scenarios(fa: boolean): Flow[] {
     faText: string,
     route?: string,
     waitFor: Flow["steps"][number]["waitFor"] = "click",
-  ) => ({ target: selector(id), message: t(en, faText), route, waitFor });
+  ) => ({ target: selector(id), message: t(en, faText), route: route && sitePath(route), waitFor });
   const products = step(
     "products",
     "Open Products in the sidebar.",
