@@ -37,11 +37,11 @@ test('script attributes, custom art, gated steps, retry and teardown', async ({ 
     a.startFlow('trial')
   })
   const tip = page.locator('.tip')
-  await expect(tip).toContainText('Try again')
+  await expect(tip).toContainText('Let’s find the next step.')
+  await tip.getByText('Retry').click()
   await page.evaluate(() =>
     document.body.insertAdjacentHTML('beforeend', '<button data-agent="later">Continue</button>'),
   )
-  await tip.getByText('Retry').click()
   await tip.getByText('Next').click()
   await tip.getByText('Pause').click()
   await expect(page.locator('.ring')).toHaveCount(0)

@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 export default defineConfig({
+  // Classic scripts can inherit a legacy encoding from the embedding page.
+  esbuild: { charset: 'ascii' },
   define: { 'process.env.NODE_ENV': '"production"' },
   build: {
     lib: {

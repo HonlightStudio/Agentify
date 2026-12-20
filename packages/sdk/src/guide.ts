@@ -1,7 +1,44 @@
 import type { Flow, Config } from './schema'
 import { resolve, roots, info } from './dom'
 export type Phase =
-  'idle' | 'locating' | 'waiting' | 'recovering' | 'paused' | 'completed' | 'cancelled'
+  | 'idle'
+  | 'locating'
+  | 'navigating'
+  | 'waiting'
+  | 'recovering'
+  | 'paused'
+  | 'completed'
+  | 'cancelled'
+
+// Use the nearest reachable navigation step without replaying form or business actions.
+function routeHint(flow: Flow, index: number, route: string, config: Config) {
+  const links = Array.from(document.links).filter(
+    (link) =>
+      link.origin === location.origin &&
+      !link.search &&
+      !link.hash &&
+      !link.hasAttribute('download') &&
+      (!link.target || link.target === '_self'),
+  )
+  let destination = route
+  for (let i = index; i >= 0; i--) {
+    const candidates = links.filter(
+      (link) => link.pathname === destination && info(link, 0, config)?.enabled,
+    )
+    const link = candidates.find((link) => link.closest('nav,[role=navigation]')) ?? candidates[0]
+    if (link) return { link, label: info(link, 0, config)?.name || destination }
+    const previous = flow.steps[i - 1]
+    if (previous?.route === destination) continue
+    if (
+      !previous?.route ||
+      previous.route === location.pathname ||
+      !['click', 'navigation'].includes(previous.waitFor ?? 'click')
+    )
+      break
+    destination = previous.route
+  }
+  return { link: undefined, label: route }
+}
 export class Machine {
   phase: Phase = 'idle'
   index = 0
@@ -61,6 +98,7 @@ export function watchNavigation(change: () => void) {
 }
 export class Guide extends Machine {
   target?: Element
+  hint?: string
   private stop = () => {}
   private unbind = () => {}
   private jumps = 0
@@ -77,6 +115,7 @@ export class Guide extends Machine {
     this.stop()
     this.unbind()
     this.target = undefined
+    this.hint = undefined
   }
   cancel() {
     this.clear()
@@ -122,7 +161,22 @@ export class Guide extends Machine {
     const controller = new AbortController(),
       signal = controller.signal
     let queued = 0,
-      frame = 0
+      frame = 0,
+      timer = 0
+    let navigationStart = start
+    const armTimeout = () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (step.optional) return this.next()
+        if (this.target) {
+          if (step.timeout) this.recover()
+          return
+        }
+        // Keep listening for late rendering and route changes, even after timeout.
+        this.phase = 'recovering'
+        this.render()
+      }, step.timeout ?? 45000)
+    }
     const move = () => {
       if (!frame)
         frame = requestAnimationFrame(() => {
@@ -132,28 +186,38 @@ export class Guide extends Machine {
     }
     const scan = () => {
       if (signal.aborted) return
-      if (step.complete?.() || (wait === 'navigation' && location.href !== start))
+      if (
+        step.complete?.() ||
+        (wait === 'navigation' && this.phase === 'waiting' && location.href !== navigationStart)
+      )
         return this.next()
-      if (step.route && step.route !== location.pathname) return this.recover()
+      const detour =
+        step.route && step.route !== location.pathname
+          ? routeHint(this.flow, this.index, step.route, this.config)
+          : undefined
       const pin = this.pinned?.[this.index]
       if (pin && (!pin.isConnected || !info(pin, 0, this.config)?.enabled)) return this.recover()
-      const el = pin ? pin : resolve(step.target, this.config)
-      if (!el && step.optional) return this.next()
-      if (el && wait === 'element') return this.next()
-      if (this.target === el) {
+      const el = detour ? detour.link : (pin ?? resolve(step.target, this.config))
+      if (!detour && !el && step.optional) return this.next()
+      if (!detour && el && wait === 'element') return this.next()
+      if (this.target === el && this.hint === detour?.label) {
         move()
         return
       }
       this.unbind()
       this.target = el
-      this.phase = el ? 'waiting' : 'locating'
+      this.hint = detour?.label
+      this.phase = detour ? 'navigating' : el ? 'waiting' : 'locating'
+      navigationStart = location.href
+      clearTimeout(timer)
+      if (!detour) armTimeout()
       if (el) {
         const observed = new AbortController()
         const resize = new ResizeObserver(move),
           intersect = new IntersectionObserver(move)
         resize.observe(el)
         intersect.observe(el)
-        if (wait !== 'next' && wait !== 'navigation')
+        if (!detour && wait !== 'next' && wait !== 'navigation')
           el.addEventListener(
             wait,
             () => {
@@ -209,10 +273,7 @@ export class Guide extends Machine {
           if (step.complete?.()) this.next()
         }, 350)
       : undefined
-    const timer = window.setTimeout(
-      () => (step.optional ? this.next() : this.recover()),
-      step.timeout ?? 45000,
-    )
+    armTimeout()
     this.stop = () => {
       controller.abort()
       off()

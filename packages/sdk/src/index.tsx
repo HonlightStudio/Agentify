@@ -507,11 +507,13 @@ function create(c: Config) {
                 <b>
                   {g.phase === 'paused'
                     ? t('Paused')
-                    : g.phase === 'recovering'
-                      ? t('Try again on the correct page.')
-                      : g.target
-                        ? g.step.message
-                        : t('Looking for the control…')}
+                    : g.phase === 'navigating'
+                      ? t('Open {page} to continue.').replace('{page}', () => g.hint!)
+                      : g.phase === 'recovering'
+                        ? t('Let’s find the next step.')
+                        : g.target
+                          ? g.step.message
+                          : t('Looking for the control…')}
                 </b>
                 <div class="row">
                   {g.index > 0 && button('Back', () => g.go(g.index - 1))}
@@ -522,11 +524,11 @@ function create(c: Config) {
                       stopFlow()
                       void ask(lastQuestion)
                     })}
-                  {g.phase === 'recovering' &&
-                    g.step.route &&
-                    g.step.route !== location.pathname && (
-                      <a href={g.step.route}>{t('Return to page')}</a>
-                    )}
+                  {g.phase === 'navigating' && !g.target && g.step.route && (
+                    <a class="primary" href={g.step.route}>
+                      {t('Continue')}
+                    </a>
+                  )}
                   {g.phase === 'recovering' || g.phase === 'paused' ? (
                     button(
                       g.phase === 'paused' ? 'Resume' : 'Retry',
@@ -536,7 +538,9 @@ function create(c: Config) {
                     )
                   ) : (
                     <>
-                      {g.step.waitFor === 'next' && button('Next', () => g.next(), undefined, true)}
+                      {g.phase === 'waiting' &&
+                        g.step.waitFor === 'next' &&
+                        button('Next', () => g.next(), undefined, true)}
                       {button('Pause', () => g.pause())}
                       {button('Skip', () => g.next())}
                     </>

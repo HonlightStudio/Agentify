@@ -7,7 +7,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the playground at `http://localhost:5173` and select **Create a product**. Follow Products → New product. Tab out of each field and save. Try visiting Orders at step two, then select **Return to page**. This demo stores fictional records in the tab.
+Open the playground at `http://localhost:5173` and select **Create a product**. Follow Products → New product. Tab out of each field and save. Try visiting Orders at step two. The guide highlights Products and resumes step two when you open it. This demo stores fictional records in the tab.
 
 ![A live guide in the store](/guide.png)
 
