@@ -4,11 +4,11 @@ All three examples demonstrate a one-step reading-list tour without provider cre
 
 ## Vanilla JavaScript
 
-Run `node examples/vanilla/serve.mjs` and visit [the HTML example](http://127.0.0.1:4200). The server exposes exactly the example page and standalone bundle. To move it to your own site, serve `packages/sdk/dist/agentify.min.js` at /agentify.min.js and copy the script blocks in `examples/vanilla/index.html`.
+Run `node examples/vanilla/serve.mjs` and open the local URL printed in your terminal. The server exposes exactly the example page and standalone bundle. To move it to your own site, serve `packages/sdk/dist/agentify.min.js` at /agentify.min.js and copy the script blocks in `examples/vanilla/index.html`.
 
 ## ASP.NET Core
 
-The .NET 10 Minimal API serves the same static HTML and bundle from the compiled output. Start it with `dotnet run --project examples/aspnet --urls http://127.0.0.1:4201` and visit [the .NET example](http://127.0.0.1:4201). Its project file copies both files at build time. Keep provider keys exclusively in the separate agent service.
+The .NET 10 Minimal API serves the same static HTML and bundle from the compiled output. Start it with `dotnet run --project examples/aspnet --urls http://127.0.0.1:4201` and open the listening URL printed in your terminal. Its project file copies both files at build time. Keep provider keys exclusively in the separate agent service.
 
 ## React
 

@@ -1,6 +1,6 @@
 # Forma store playground
 
-Run `pnpm dev` from the repository root, then open [the playground](http://localhost:5173/). Each tab has its own fictional catalog, profile and table preferences. **Reset demo** clears those changes and the assistant settings. The invitation dialog is a preview and sends no email.
+[Watch the recorded walkthrough](../../assets/demos/product.gif) or run `pnpm dev` from the repository root and open the local URL printed by Vite. Each tab has its own fictional catalog, profile and table preferences. **Reset demo** clears those changes and the assistant settings. The invitation dialog is a preview and sends no email.
 
 ## Exercise the guides
 
@@ -14,6 +14,6 @@ Run `pnpm dev` from the repository root, then open [the playground](http://local
 
 Choose **Customize**. Switch between the four characters and preview a state on the launcher. Set **Language** to `fa` for Persian task names and guidance. The store itself stays in English. Theme changes apply to the assistant. **Copy installation code** copies SDK initialization settings. Register the workflows separately with the selectors in [flows.ts](src/flows.ts).
 
-The optional server switch connects chat to `/api/agent`. Vite proxies this path to `http://localhost:5080`. Use fictional data only. The server decides which provider answers. The guided task buttons always start local workflows.
+The optional server switch connects chat to `/api/agent`. Vite proxies this path to the local agent on port 5080. Use fictional data only. The server decides which provider answers. The guided task buttons always start local workflows.
 
 Static hosting requires fallback to `index.html` for deep links, including `/products/new`. Configure a same-origin reverse proxy for server mode.

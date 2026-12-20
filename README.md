@@ -10,7 +10,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-5146cf)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/SDK-TypeScript-3178c6)](packages/sdk)
 [![.NET 10](https://img.shields.io/badge/server-.NET_10-512bd4)](server)
-[فارسی](README.fa.md) · [SDK reference](apps/docs/sdk.md) · [Playground](apps/playground/README.md) · [Self-hosting](apps/docs/server.md)
+[فارسی](README.fa.md) · [SDK reference](apps/docs/sdk.md) · [Watch the demo](assets/demos/product.gif) · [Run the playground locally](apps/playground/README.md) · [Self-hosting](apps/docs/server.md)
 
 ![A visitor creates a product in the running Forma store with guidance from Mimo](assets/demos/product.gif)
 
@@ -25,7 +25,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:5173`. Choose **Create a product**. At step two visit Orders to test recovery, or reload to resume. **Customize** changes the character, theme, language, spotlight and position. Try Persian to see RTL guidance. The fictional store stays in English.
+Open the local URL printed by Vite. Choose **Create a product**. At step two visit Orders to test recovery, or reload to resume. **Customize** changes the character, theme, language, spotlight and position. Try Persian to see RTL guidance. The fictional store stays in English.
 
 | [Store](assets/screenshots/store.png) | [Conversation](assets/screenshots/chat.png) |
 |---|---|
@@ -85,7 +85,7 @@ Use `mascot: false` for a conventional button or supply an image, per-state artw
 
 ## Map your website
 
-Run against an authorized disposable test site. Edit `agentify.config.mjs` after initialization. For the playground set baseUrl to `http://localhost:5173`.
+Run against an authorized disposable test site. Edit `agentify.config.mjs` after initialization. For the playground, set `baseUrl` to the URL printed by Vite.
 
 ```sh
 pnpm --filter @agentify/cli build
@@ -119,7 +119,7 @@ Only the browser SDK runs on the visitor's page. The development scanner stays o
 
 ## Self-hosting and safety
 
-`docker compose up --build` builds the demo and internal agent. Open `http://localhost:5173`. The Compose recipe is pending runtime verification. For a public service configure TLS, authentication, quotas, allowed origins and a separate reviewed public manifest per project.
+`docker compose up --build` builds the demo and internal agent. Open the playground on port 5173 of the Docker host. The Compose recipe is pending runtime verification. For a public service configure TLS, authentication, quotas, allowed origins and a separate reviewed public manifest per project.
 
 - No default telemetry or provider requirement. The SDK excludes control values and raw HTML. Mark private regions with `data-agent-ignore` and sensitive controls with `data-agent-sensitive`.
 - Inspect labels, routes and prompts before enabling remote processing. Never put provider keys in JavaScript.

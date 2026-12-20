@@ -82,7 +82,7 @@ Actions are highlight, spotlight, scroll_to, show_tooltip, wait_for_click, wait_
 
 ## Deployment and troubleshooting
 
-From the repository root run `docker compose up --build` and open the playground at `http://localhost:5173`. nginx forwards agent requests to the private service. Compose reads provider settings from the root .env file. Use a container-reachable provider URL. Loopback inside a container points to that container. For a manifest add a read-only volume on the agent service and set AGENTIFY_MANIFEST to its in-container path.
+From the repository root run `docker compose up --build` and open the playground on port 5173 of the Docker host. nginx forwards agent requests to the private service. Compose reads provider settings from the root .env file. Use a container-reachable provider URL. Loopback inside a container points to that container. For a manifest add a read-only volume on the agent service and set AGENTIFY_MANIFEST to its in-container path.
 
 For public use terminate TLS, restrict hosts, add user authentication, per-user quotas and abuse monitoring upstream. CORS and Origin checks cannot authenticate nonbrowser clients. Review proxy logging and provider retention. Avoid recording prompts, raw payloads or keys. Changing an origin requires restarting the service.
 
