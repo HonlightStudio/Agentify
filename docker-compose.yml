@@ -1,0 +1,19 @@
+services:
+  agent:
+    build: ./server
+    environment:
+      AGENTIFY_AI_PROVIDER: ${AGENTIFY_AI_PROVIDER:-demo}
+      AGENTIFY_AI_MODEL: ${AGENTIFY_AI_MODEL:-}
+      AGENTIFY_AI_BASE_URL: ${AGENTIFY_AI_BASE_URL:-}
+      AGENTIFY_AI_API_KEY: ${AGENTIFY_AI_API_KEY:-}
+      AGENTIFY_ALLOWED_ORIGINS: ${AGENTIFY_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      AGENTIFY_MANIFEST: ${AGENTIFY_MANIFEST:-}
+      Agent__ContextChars: ${Agent__ContextChars:-16000}
+      Agent__TimeoutSeconds: ${Agent__TimeoutSeconds:-25}
+      Agent__RequestsPerMinute: ${Agent__RequestsPerMinute:-30}
+  playground:
+    build: .
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - agent

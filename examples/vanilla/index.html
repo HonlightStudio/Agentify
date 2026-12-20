@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentify · Reading list</title>
+    <style>
+      body { background:#f7f8fe; font:1rem/1.6 system-ui; color:#20294a; margin:0 }
+      main { max-width:32rem; margin:14vh auto; padding:2rem }
+      button { font:inherit; border:0; border-radius:12px; padding:.7rem 1rem; cursor:pointer }
+      #tour { background:#e4e6fb; color:#323a78 }
+      #save { background:#414ab3; color:white }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>FIELD NOTES / ESSAY 01</small>
+      <h1>Designing quiet interfaces</h1>
+      <p>Save the essay to read it later. Take a short tour to find the control.</p>
+      <button id="tour">Start tour</button>
+      <button id="save" data-agent="bookmark">Save for later</button>
+      <p id="result" role="status"></p>
+    </main>
+    <script src="/agentify.min.js"></script>
+    <script>
+      const assistant = window.Agentify.init({ language: 'en', mascot: 'mimo' })
+      assistant.registerFlow({
+        id: 'save',
+        title: 'Save an essay',
+        steps: [{ target: 'bookmark', message: 'Select Save for later.', waitFor: 'click' }]
+      })
+      document.querySelector('#tour').onclick = () => assistant.startFlow('save')
+      document.querySelector('#save').onclick = () => {
+        document.querySelector('#result').textContent = 'Saved to your reading list for this visit.'
+      }
+    </script>
+  </body>
+</html>
