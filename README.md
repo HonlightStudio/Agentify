@@ -7,6 +7,8 @@
 
 **Give visitors a guide inside your product.** One script highlights the next control, explains what to do and waits for the visitor to act.
 
+**[Try the live demo →](https://honlightstudio.github.io/Agentify/)** Choose **Create a product** to follow Mimo through the store. No installation, account or API key required. The demo uses local workflows and fictional data.
+
 [![MIT license](https://img.shields.io/badge/license-MIT-5146cf)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/SDK-TypeScript-3178c6)](packages/sdk)
 [![.NET 10](https://img.shields.io/badge/server-.NET_10-512bd4)](server)

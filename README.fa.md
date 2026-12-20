@@ -7,6 +7,8 @@
 
 **راهنمای تعاملی را به وب‌سایت خود اضافه کنید.** با یک تگ اسکریپت، دستیار گزینهٔ درست را روی صفحه نشان می‌دهد، مرحلهٔ بعد را توضیح می‌دهد و منتظر اقدام کاربر می‌ماند.
 
+**[دموی آنلاین را امتحان کنید](https://honlightstudio.github.io/Agentify/)** — بدون نصب، ثبت‌نام یا کلید API. برای راهنمای فارسی، در **Customize** زبان را روی `fa` بگذارید و «ساخت محصول» را انتخاب کنید. دمو با راهنماهای محلی و داده‌های ساختگی اجرا می‌شود.
+
 [![MIT](https://img.shields.io/badge/license-MIT-5146cf)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/SDK-TypeScript-3178c6)](packages/sdk)
 [![.NET 10](https://img.shields.io/badge/server-.NET_10-512bd4)](server)
