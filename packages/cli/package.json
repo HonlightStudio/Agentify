@@ -1,0 +1,38 @@
+{
+  "name": "@agentify/cli",
+  "version": "0.1.0",
+  "description": "Local browser discovery and validation for Agentify",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentify": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm build && node --test test/*.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.56.1",
+    "typescript": "5.9.3",
+    "robots-parser": "3.1.2",
+    "minimatch": "^10.2.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0"
+  }
+}
