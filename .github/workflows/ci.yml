@@ -1,0 +1,33 @@
+name: Check Agentify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: dotnet restore server/server.slnx
+      - run: dotnet build server/server.slnx --no-restore
+      - run: dotnet test server/server.slnx --no-build
+      - run: pnpm verify
+      - run: node --test tests/integration/manifest.mjs
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - run: npm pack --dry-run
+        working-directory: packages/sdk
+      - run: npm pack --dry-run
+        working-directory: packages/cli
