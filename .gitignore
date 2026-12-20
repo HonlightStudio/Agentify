@@ -1,0 +1,16 @@
+node_modules/
+dist/
+bin/
+obj/
+.env*
+!.env.example
+.agentify/
+.auth/
+*.storage.json
+*.log
+.local/
+test-results/
+playwright-report/
+.vitepress/cache/
+*.user
+*.tgz

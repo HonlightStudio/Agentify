@@ -1,0 +1,32 @@
+{
+  "name": "agentify-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "build": "pnpm --filter @agentify/sdk build && pnpm --filter ./packages/cli build && pnpm --filter playground build && vitepress build apps/docs",
+    "dev": "pnpm --filter @agentify/sdk build && pnpm --filter playground dev",
+    "demo": "pnpm dev",
+    "docs:dev": "vitepress dev apps/docs",
+    "test": "vitest run --maxWorkers=2 --minWorkers=1 tests/unit && pnpm --filter ./packages/cli test",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint packages apps/playground/src tests",
+    "verify": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitepress": "1.6.4",
+    "vitest": "3.2.6",
+    "@types/node": "22",
+    "prettier": "3",
+    "eslint": "9",
+    "typescript-eslint": "8",
+    "jsdom": "26",
+    "@agentify/sdk": "workspace:*"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@agentify/sdk",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Interactive web guidance with animated companions",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./agentify.min.js": "./dist/agentify.min.js"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "preact": "10.28.2",
+    "valibot": "1.2.0",
+    "@cfworker/json-schema": "4.1.1"
+  }
+}
