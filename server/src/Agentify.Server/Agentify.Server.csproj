@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="ConsoleUi/*" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
   </ItemGroup>
 
 </Project>
