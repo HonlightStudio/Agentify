@@ -8,6 +8,7 @@
     "build": "pnpm --filter @agentify/sdk build && pnpm --filter ./packages/cli build && pnpm --filter playground build && vitepress build apps/docs",
     "dev": "pnpm --filter @agentify/sdk build && pnpm --filter playground dev",
     "demo": "pnpm dev",
+    "console": "node scripts/console.mjs",
     "docs:dev": "vitepress dev apps/docs",
     "test": "vitest run --maxWorkers=2 --minWorkers=1 tests/unit && pnpm --filter ./packages/cli test",
     "test:e2e": "playwright test",

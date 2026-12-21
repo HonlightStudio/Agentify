@@ -98,6 +98,36 @@ export function watchNavigation(change: () => void) {
 }
 export class Guide extends Machine {
   target?: Element
+  get entryField() {
+    const el = this.target as HTMLInputElement | HTMLTextAreaElement | undefined
+    if (this.phase !== 'waiting' || this.step.waitFor !== 'change' || this.step.complete || !el)
+      return
+    if (
+      el.localName === 'textarea' ||
+      (el.localName === 'input' &&
+        ['text', 'search', 'number', 'email', 'url', 'tel'].includes(el.type))
+    )
+      return el
+  }
+  get entryReady() {
+    const field = this.entryField
+    return (
+      !!field &&
+      field.isConnected &&
+      !field.disabled &&
+      !field.readOnly &&
+      field.validity.valid &&
+      !!field.value.trim() &&
+      (this.step.canAdvance?.() ?? true)
+    )
+  }
+  confirmEntry() {
+    const field = this.entryField
+    if (!field || !this.entryReady) return
+    // Let native change handlers run first. A committed change may already advance the guide.
+    field.blur()
+    if (this.entryField === field && this.entryReady) this.next()
+  }
   hint?: string
   private stop = () => {}
   private unbind = () => {}
@@ -217,10 +247,13 @@ export class Guide extends Machine {
           intersect = new IntersectionObserver(move)
         resize.observe(el)
         intersect.observe(el)
+        if (this.entryField)
+          el.addEventListener('input', this.position, { signal: observed.signal })
         if (!detour && wait !== 'next' && wait !== 'navigation')
           el.addEventListener(
             wait,
             () => {
+              if (this.entryField && !this.entryReady) return
               if (!step.complete) this.next()
               else schedule()
             },

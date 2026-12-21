@@ -64,6 +64,8 @@ function create(c: Config) {
     typeof c.mascot === 'string' ? { preset: c.mascot } : c.mascot || {}
   const get = (s: string) => root.querySelector<HTMLElement>(s)
   function place() {
+    const next = get('.entry-next') as HTMLButtonElement | null
+    if (next && guide) next.disabled = !guide.entryReady
     const tip = get('.tip'),
       ring = get('.ring'),
       launch = get('.launch')
@@ -541,7 +543,19 @@ function create(c: Config) {
                       {g.phase === 'waiting' &&
                         g.step.waitFor === 'next' &&
                         button('Next', () => g.next(), undefined, true)}
-                      {button('Pause', () => g.pause())}
+                      {g.entryField ? (
+                        <button
+                          type="button"
+                          class="primary entry-next"
+                          disabled={!g.entryReady}
+                          onPointerDown={(event) => event.preventDefault()}
+                          onClick={() => g.confirmEntry()}
+                        >
+                          {t('Next')}
+                        </button>
+                      ) : (
+                        button('Pause', () => g.pause())
+                      )}
                       {button('Skip', () => g.next())}
                     </>
                   )}

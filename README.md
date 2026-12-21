@@ -72,6 +72,16 @@ await assistant.ask('Where can I see orders?')
 
 Run `dotnet run --project server/src/Agentify.Server` in another terminal. The playground proxies `/api` to port 5080. Enable its server switch. The default demo provider uses deterministic matching. For model-backed chat, set `AGENTIFY_AI_PROVIDER` to `openai` or `ollama`, provide `AGENTIFY_AI_MODEL` and the compatible `AGENTIFY_AI_BASE_URL` ending in `/v1`, and inject `AGENTIFY_AI_API_KEY` on the server if needed. See [.env.example](.env.example) and the [HTTP contract](apps/docs/server.md).
 
+## Developer console
+
+Run `pnpm console` in an interactive terminal **instead of** the standalone agent command. Open the console address printed there and paste the temporary access key. The server and console start together. Keep the key private.
+
+![Agentify developer console with synthetic requests](assets/screenshots/console.png)
+
+Inspect HTTP success rates, error codes, response times and traffic for the past hour. Filter the last 500 events, export JSON or adjust timeout and model context limits until restart. The screenshot uses synthetic traffic. The console listens on loopback only and is disabled by default. Offline tours and the public Pages demo send it no events.
+
+[Setup, permissions and retention](apps/docs/console.md)
+
 ### Make it yours
 
 ![Mimo, Mochi, Boo and Orbit](assets/branding/gallery.png)

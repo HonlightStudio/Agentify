@@ -19,7 +19,8 @@ if (settings.Provider is not ("demo" or "openai" or "ollama")
     || settings.RequestsPerMinute < 1 || settings.TimeoutSeconds is < 1 or > 120 || settings.ContextChars < 256)
     throw new InvalidOperationException("Invalid agent settings. Check model, endpoint, provider and budgets.");
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 65536);
-builder.Services.AddSingleton(Options.Create(settings));
+var console = new DeveloperConsole(settings);
+builder.Services.AddScoped<IOptions<Settings>>(_ => Options.Create(console.Current));
 builder.Services.AddSingleton(Knowledge.Load(config["AGENTIFY_MANIFEST"]));
 builder.Services.AddHttpClient<Compatible>(c => c.MaxResponseContentBufferSize = 65536)
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
@@ -46,6 +47,12 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 });
 builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = false);
 var app = builder.Build();
+await using var admin = console.CreateHost(config, origins, app.Services.GetRequiredService<Knowledge>());
+if (admin != null)
+{
+    await admin.StartAsync();
+    app.Use(console.Observe);
+}
 app.UseCors();
 app.UseRateLimiter();
 app.Use(async (ctx, next) =>
@@ -60,14 +67,16 @@ app.Use(async (ctx, next) =>
 });
 app.MapOpenApi();
 app.MapGet("/health", () => new { status = "ok", provider = settings.Provider });
-app.MapPost("/api/agent", async (Query q, Planner planner, CancellationToken aborted) =>
+app.MapPost("/api/agent", async (Query q, Planner planner, HttpContext ctx, IOptions<Settings> options, CancellationToken aborted) =>
 {
     if (!q.Valid()) return Results.BadRequest();
     using var timeout = CancellationTokenSource.CreateLinkedTokenSource(aborted);
-    timeout.CancelAfter(TimeSpan.FromSeconds(settings.TimeoutSeconds));
+    timeout.CancelAfter(TimeSpan.FromSeconds(options.Value.TimeoutSeconds));
     try
     {
-        return Results.Ok(await planner.Plan(q, timeout.Token));
+        var plan = await planner.Plan(q, timeout.Token);
+        if (admin != null) ctx.Items[typeof(DeveloperConsole)] = plan.GetProperty("type").GetString();
+        return Results.Ok(plan);
     }
     catch (OperationCanceledException) { return Results.StatusCode(504); }
     catch (Exception e) when (e is JsonException or InvalidDataException or HttpRequestException or IOException)

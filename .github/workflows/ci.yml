@@ -25,6 +25,7 @@ jobs:
       - run: dotnet test server/server.slnx --no-build
       - run: pnpm verify
       - run: node --test tests/integration/manifest.mjs
+      - run: node tests/integration/console.mjs
       - run: docker compose config --quiet
       - run: docker compose build
       - run: npm pack --dry-run

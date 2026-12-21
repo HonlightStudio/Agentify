@@ -37,8 +37,8 @@ a.registerFlow({
   steps: [
     {target: 'products', message: 'Open Products.'},
     {route: '/products', target: 'new-product', message: 'Choose New product.'},
-    {target: 'product-name', message: 'Enter the name and press Tab.', waitFor: 'change'},
-    {target: 'price', message: 'Enter a price.', waitFor: 'change'},
+    {target: 'product-name', message: 'Enter the name and choose Next.', waitFor: 'change'},
+    {target: 'price', message: 'Enter a price and choose Next.', waitFor: 'change'},
     {target: 'product-form', message: 'Save your product.', waitFor: 'submit'}
   ]
 })
@@ -46,6 +46,8 @@ a.startFlow('create')
 ```
 
 Use stable `data-agent` keys, HTML IDs or CSS selectors. Unique role and name pairs such as `button:Save` are a fallback. Avoid ambiguous labels. Supply `route` as a pathname. When the visitor navigates elsewhere the guide highlights a visible same-site link to that route or a preceding navigation step. Without a usable link it offers Continue to the configured path. Navigation keeps the step index until the original interaction occurs. Use click (default), change, submit, navigation, element (advance on appearance) or next (manual). For ordinary document loads use click before a link and register the same version on both pages. Progress expires after 30 minutes. Browser storage restrictions may prevent resume.
+
+For `waitFor: 'change'` on editable text, search, email, URL, phone, number and textarea fields, **Next** replaces **Pause**. The field must contain nonblank input and pass browser validation. A valid change also advances on blur, including Tab. Use a pure `canAdvance: () => boolean` to add an application-specific check for these fields. The SDK checks input locally without storing or sending the value. Steps with a custom `complete` condition keep their own completion logic. Select menus continue to advance on selection.
 
 `when: () => boolean` skips a step when false. `optional: true` skips missing targets. `next: () => number` returns a zero-based branch index. The steps length completes the tour. Backward branches are capped at 20. `complete: () => boolean` can check a success indicator. Make callbacks pure and cheap. A submit event indicates a client action only. Check actual business success with a completion condition. `timeout` defaults to 45000 ms. Recovery offers retry or cancellation. Skip can bypass a guide step and grants no permissions.
 

@@ -7,7 +7,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local URL printed by Vite and select **Create a product**. Follow Products → New product. Tab out of each field and save. Try visiting Orders at step two. The guide highlights Products and resumes step two when you open it. This demo stores fictional records in the tab.
+Open the local URL printed by Vite and select **Create a product**. Follow Products → New product. Select **Next** after entering each valid field, then save. Keyboard users can also press Tab. Try visiting Orders at step two. The guide highlights Products and resumes step two when you open it. This demo stores fictional records in the tab.
 
 ![A live guide in the store](/guide.png)
 

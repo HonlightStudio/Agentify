@@ -4,6 +4,8 @@ The SDK can guide visitors without any server. Set `endpoint` to opt in to remot
 
 ## Local development
 
+For private request reports and runtime settings, [start the developer console](./console.md) instead of launching a second copy of the agent.
+
 Use the .NET 10 SDK. From the repository root run
 
 ```sh

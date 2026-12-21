@@ -9,7 +9,12 @@ export function scenarios(fa: boolean): Flow[] {
     faText: string,
     route?: string,
     waitFor: Flow["steps"][number]["waitFor"] = "click",
-  ) => ({ target: selector(id), message: t(en, faText), route: route && sitePath(route), waitFor });
+  ) => ({
+    target: selector(id),
+    message: t(en, faText),
+    route: route && sitePath(route),
+    waitFor,
+  });
   const products = step(
     "products",
     "Open Products in the sidebar.",
@@ -30,15 +35,15 @@ export function scenarios(fa: boolean): Flow[] {
         ),
         step(
           "product-name",
-          "Name your product, then press Tab.",
-          "نام محصول را بنویسید و Tab بزنید.",
+          "Name your product, then choose Next.",
+          "نام محصول را بنویسید و «بعدی» را بزنید.",
           "/products/new",
           "change",
         ),
         step(
           "price",
-          "Enter a price above zero and press Tab.",
-          "قیمت را بیشتر از صفر وارد کنید و Tab بزنید.",
+          "Enter a price above zero, then choose Next.",
+          "قیمت را بیشتر از صفر وارد کنید و «بعدی» را بزنید.",
           "/products/new",
           "change",
         ),
@@ -56,13 +61,19 @@ export function scenarios(fa: boolean): Flow[] {
       title: t("Find an order", "پیدا کردن سفارش"),
       steps: [
         step("orders", "Open Orders.", "Orders را باز کنید."),
-        step(
-          "search",
-          "Search for 1048 and press Tab.",
-          "عدد 1048 را جست‌وجو کنید و Tab بزنید.",
-          "/orders",
-          "change",
-        ),
+        {
+          ...step(
+            "search",
+            "Search for 1048, then choose Next.",
+            "عدد 1048 را جست‌وجو کنید و «بعدی» را بزنید.",
+            "/orders",
+            "change",
+          ),
+          canAdvance: () =>
+            document
+              .querySelector<HTMLInputElement>(selector("search"))
+              ?.value.trim() === "1048",
+        },
         step(
           "order-1048",
           "Open order #1048 to view its details.",
@@ -92,8 +103,8 @@ export function scenarios(fa: boolean): Flow[] {
         step("profile", "Open your profile.", "Profile را باز کنید."),
         step(
           "display",
-          "Change the display name and press Tab.",
-          "نام خود را تغییر دهید و Tab بزنید.",
+          "Change the display name, then choose Next.",
+          "نام خود را تغییر دهید و «بعدی» را بزنید.",
           "/profile",
           "change",
         ),

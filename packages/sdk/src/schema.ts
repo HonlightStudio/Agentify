@@ -10,6 +10,7 @@ export type Step = {
   optional?: boolean
   when?: () => boolean
   complete?: () => boolean
+  canAdvance?: () => boolean
   next?: () => number
   timeout?: number
 }

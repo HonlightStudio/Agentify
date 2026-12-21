@@ -11,6 +11,7 @@ button,a{cursor:pointer;border:none;background:var(--soft);border-radius:11px;pa
 button:hover,a:hover{filter:brightness(.93)}
 :focus-visible{outline:3px solid #9395fe;outline-offset:2px}
 .primary,.user{background:var(--main);color:white}
+button:disabled{background:var(--soft);color:var(--sub);cursor:not-allowed;outline:1px dashed var(--line)}
 .launch,.card{position:fixed;pointer-events:auto}
 .launch{z-index:1;padding:0;background:transparent;filter:drop-shadow(0 5px 7px #25296724);border-radius:50%}
 .launch.primary{background:var(--main);font-size:22px}.launch svg{display:block;width:100%}

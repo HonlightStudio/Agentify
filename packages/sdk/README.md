@@ -1,5 +1,7 @@
 # Agentify SDK
 
+The optional developer console runs with the self-hosted agent. In the source workspace run `pnpm console` and configure the SDK endpoint to reach that agent through your application proxy. Never pass the console access key to the SDK. Local-only flows do not appear in server reports.
+
 Use the local tarball before registry publication. Load the ESM entry or serve dist/agentify.min.js on your site.
 
 ```ts

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentify · Developer Console</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/panel.css" />
+    <script defer src="/panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="/icon.svg" width="44" height="44" alt="" /> Agentify <span>Console</span>
+        </div>
+        <div class="actions">
+          <button id="lang">English</button><button id="lock" hidden data-t="lock"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="login" class="card">
+        <img src="/icon.svg" width="70" alt="" />
+        <h1 data-t="login"></h1>
+        <p data-t="intro"></p>
+        <label for="key" data-t="key"></label
+        ><input
+          id="key"
+          type="password"
+          dir="ltr"
+          autocomplete="off"
+          required
+          maxlength="128"
+          spellcheck="false"
+        />
+        <button class="primary" data-t="enter"></button>
+      </form>
+      <p id="notice" role="status" hidden></p>
+      <div id="workspace" hidden>
+        <nav>
+          <button data-tab="report" data-t="report"></button
+          ><button data-tab="logs" data-t="logs"></button
+          ><button data-tab="settings" data-t="settings"></button>
+        </nav>
+        <div class="bar heading">
+          <div>
+            <h1 id="title"></h1>
+            <div id="stamp"></div>
+          </div>
+          <div class="actions">
+            <button id="refresh" data-t="refresh"></button
+            ><button class="primary" id="download" data-t="download"></button>
+          </div>
+        </div>
+        <section id="report">
+          <div class="stats" id="stats"></div>
+          <div class="split">
+            <article class="card">
+              <div class="bar">
+                <h2 data-t="volume"></h2>
+                <small data-t="window"></small>
+              </div>
+              <div class="bars" id="bars" dir="ltr"></div>
+              <div class="bar axis" dir="ltr" id="axis"></div>
+              <p data-t="bucket"></p>
+            </article>
+            <article class="card">
+              <h2 data-t="actions"></h2>
+              <div id="breakdown"></div>
+            </article>
+          </div>
+        </section>
+        <section id="activity" class="card">
+          <div class="bar">
+            <h2 id="logtitle"></h2>
+            <button id="more" data-t="all"></button>
+            <div class="actions" id="filters">
+              <select id="kind" aria-label="Event type"></select
+              ><select id="status" aria-label="HTTP status"></select>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-t="time"></th>
+                  <th data-t="kind"></th>
+                  <th data-t="result"></th>
+                  <th>HTTP</th>
+                  <th data-t="latency"></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="empty"></p>
+          <div class="bar" id="pager">
+            <button id="prev" data-t="prev"></button><span id="count"></span
+            ><button id="next" data-t="next"></button>
+          </div>
+        </section>
+        <section id="settings" class="split" hidden>
+          <form class="card" id="limits">
+            <h2 data-t="runtime"></h2>
+            <p data-t="temporary"></p>
+            <label for="timeout" data-t="timeout"></label
+            ><input type="number" dir="ltr" id="timeout" min="1" max="120" required />
+            <label for="context" data-t="context"></label
+            ><input type="number" dir="ltr" id="context" min="256" max="65536" required />
+            <p id="changes"></p>
+            <div class="actions">
+              <button class="primary" id="save" data-t="apply"></button
+              ><button type="button" id="reset" data-t="discard"></button>
+            </div>
+          </form>
+          <article class="card">
+            <h2 data-t="deployment"></h2>
+            <p data-t="env"></p>
+            <dl id="details"></dl>
+          </article>
+        </section>
+        <footer data-t="retention"></footer>
+      </div>
+    </main>
+  </body>
+</html>

@@ -25,6 +25,7 @@ export default defineConfig({
         items: [
           { text: 'Scanner and manifests', link: '/cli' },
           { text: 'Providers, Docker and HTTP', link: '/server' },
+          { text: 'Developer console', link: '/console' },
           { text: 'Safety and accessibility', link: '/safety' },
           { text: 'Architecture and contributing', link: '/architecture' },
         ],
