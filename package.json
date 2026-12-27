@@ -22,7 +22,7 @@
     "typescript": "5.9.3",
     "vite": "6.4.3",
     "vitepress": "1.6.4",
-    "vitest": "3.2.6",
+    "vitest": "5.1.2",
     "@types/node": "22",
     "prettier": "3",
     "eslint": "9",
